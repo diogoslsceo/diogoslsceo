@@ -55,7 +55,6 @@ VALUES = {
     "languages_programming_value": "C, Java, Python",
     "languages_computer_value": "Linux, Docker, Git, GitHub",
     "languages_real_value": "PT-BR (Native), EN (Intermediate)",
-    "hobbies_software_value": "Programming Projects, Learning ML",
     "hobbies_systems_value": "Linux, Windows, System Configuration",
     "hobbies_others_value": "Installing, Testing & Breaking OSes",
 }
@@ -80,15 +79,14 @@ ROW_Y = {
     "languages_programming_value": 170,
     "languages_computer_value": 190,
     "languages_real_value": 210,
-    "hobbies_software_value": 250,
-    "hobbies_systems_value": 270,
-    "hobbies_others_value": 290,
+    "hobbies_systems_value": 250,
+    "hobbies_others_value": 270,
 }
 BLANK_ROW_Y = {150, 230}  # spacer rows with just a bullet, no key/value
-STATS_HEADER_Y = 330
-STATS_ROW_1_Y = 350
-STATS_ROW_2_Y = 370
-STATS_ROW_3_Y = 390
+STATS_HEADER_Y = 310
+STATS_ROW_1_Y = 330
+STATS_ROW_2_Y = 350
+STATS_ROW_3_Y = 370
 
 # GitHub Stats block: structure is fixed (see CONTEXT.md for why -- today.py
 # looks for these exact ids), values are placeholders overwritten by the
@@ -104,70 +102,68 @@ STATS_PLACEHOLDER_VALUES = {
     "loc_del": "0",
 }
 
-# ASCII art: 46 rows x 54 columns, in the "$&Xx+;:,." density ramp (darkest
+# ASCII art: 44 rows x 52 columns, in the "$&Xx+;:,." density ramp (darkest
 # to lightest: '&' '$' 'X' 'x' '+' ';' ':' ',' '.' ' '). Generated from the
 # foreground-segmented Agent Catnip photo (background removed, cropped to the
 # cat's bounding box) with smooth silhouette feathering, golden-eye detail
 # preservation, and mild Floyd-Steinberg dithering for rounded curves.
 ASCII_ART = [
-    "                          ;+xXxxx+                    ",
-    "                  +XXXXxxxXxXxxXX$X                   ",
-    "                 x$X$XXXXXXXXX$$X$$x                  ",
-    "                 X$$X$$XXXX$$$$$XXX$;                 ",
-    "                ;X$X$XXXXX$$$$$$$$XXX                 ",
-    "                +XX$XXXX$X$$$$$$$$$$XX$$x;            ",
-    "               :xX$X$$X$X$X$$$$$$$$$XXx$$$$X          ",
-    "            ;X$$+xXXXXXXXXXXXXX$XXXX$$XX$$$XX         ",
-    "           $$$$XxXXXXXXXXXXXXXX$$$$$$$XXXXXXX         ",
-    "          X$XXXXxX$XXXXXXXXXX$$$X$X$XXXXXXXX          ",
-    "          +XXXXXXX$$$X$XX$X$$X$X$X$X$$X$XX:           ",
-    "            +XXX$X$XX$X$X$$XX$X$XXXX$$$$&$;           ",
-    "              x$$$$X$XXXXX$X$$$$$$&::$&$$$$$+         ",
-    "              +X$$$$$$:$&&&&&&&&&::::&$$$$$$$$        ",
-    "             XXXXX$$$$::::X&&$&&$$$$$$$$&$$$$$x       ",
-    "            $$&XXXX$$&$$$$+X$$$$&$$$$&$&$$$$$$$       ",
-    "           $$$$&$$$$$$$$&$X$&XxX&$$&$$:X$$$$$$&+      ",
-    "          $$$$$&&$$$$$$$$$XX$xXX$&$$$+::$$$$$&$$X     ",
-    "         $$X$$$$&&$$x+XXXX$XX$$$$$$;::,:$$$$$$$$$+    ",
-    "       +$$X$X$$$$$&&X;:;;;+X$$$$+::,,,,,x$$$$$$$$$    ",
-    "       $$$X$X$$$$$$$$;,:,,,:::xx$X,,,.,,:$$$$$$$&&$   ",
-    "      x$$$$$$X$$$$$$$+,,,,,,:X&$$$:,,,,,,X$$$$$$&$$;  ",
-    "      $&$$$$$$X$$$$$$$;,,,,,,:;&$$;,,,,,,+$$$$$$&$&$  ",
-    "      $$$$&$&&$$$$$$$$:,,,,,,,,&$$:,,,.,,:$$$:x:x&$$x ",
-    "      $$$$$$&&&$$$$$$$X,,,,,,,;&&$&:,,,,,,+$$:,:;$&$$ ",
-    "      $$$$$$$&&&$$$$$$$;,,,,,,,&&$$&,,,.,,:$$::;;x&&$+",
-    "      $$$$$&&&&&$$$$$$$,,,,,.,:&$$$$$:,,,,,X$++$xxX;+ ",
-    "      $$$$$$$$&&&$$$$$$+,.,,,,,$$$$$$:,,,,,:$$+$;$&&&X",
-    "      +$$$$$$$$&&&$$$$$$,,,.,,;$$$$$$$:,,,,;$$$++&$&&&",
-    "      :&$$XXX$$$&&&$$$$$:,,,.,,$$$$$$$,,,,,,$$$&&$&&&$",
-    "       $$$$$XXXX$&&&$$$$:,.,,,,X$$$$$$$,,,,,x$$&&&$++ ",
-    "       x$$$$$XX,::x$&$$$x,,,.,,:$$$$$$$;,,,,;$$&&$+   ",
-    "       ;&$$$:::;:;X&&&$$$,,,,.,:$$$$&&&;:,::;&&&&$    ",
-    "       $&$$::;$$$&&&&&&$$;,,,,,;$&&&$&$&::,:;&&&&&$   ",
-    "      $&&&$$+$$$&&&&&&&&$:,,,,,,$&$&$&&&:,::;$&&&&&   ",
-    "     +&&&&&&&$$&&&&&&&&&&;,,,,,,;$&$&$&:,::X$$&$&X+   ",
-    "     $&&&&&&&&$$$&&&&&$$$;:,:,:,,::+$&:::$&$$XX+:     ",
-    "    +&&&&&&&&&&&&&&&&&&&$$x;;:::::;;;:;&&$Xxx:        ",
-    "    &&&&&&&&&$X&&&&&&&$&$&&&&&&&&&&&&&$$Xx;           ",
-    "   ;&&&&&&&$$: ;X&&&&&&&&$&&&&&&&&$$$XX+;             ",
-    "   &&&&&&&&X     ;X&&&&&&&&&&&&$$$Xx;:                ",
-    "  &&&&&&&&$:       x&&&&&&&&$$X+:                     ",
-    " $&&&&&&&$;         $$&&&&$X:                         ",
-    "+&&&&&&&$+          +$$$$&X:                          ",
-    "$&&&&&&X;             xXx;                            ",
-    "x&&$$x:                                               ",
+    "                        :;+xXxxx;                   ",
+    "                 +XXXXXxxXXXxXX$$x                  ",
+    "                ;X$XXXXXXXXX$XXX$$+                 ",
+    "                X$$$$XXXXX$$$$$XXXX                 ",
+    "                XXX$XXXX$$$$$$$$$X$x                ",
+    "                X$XXXX$X$X$$$$$$$$$Xx&$X+           ",
+    "              ++XX$$$X$X$$$$$$$$$XX$X$$$$$X         ",
+    "           +$$$+xXXXXXXXXXXXXXXXX$$$XXX$XXX+        ",
+    "          X$$XXxXXXXXXXXXXXXX$$$X$X$$XXXXXX         ",
+    "          XXXXXXX$XXXXXXXXX$$X$$$X$XXXXXX+          ",
+    "          ;XXXXXX$$$X$X$$$XX$$XX$X$X$$$$            ",
+    "             +X$XXXX$X$XXX$XXX$$$$$$$&$$$x          ",
+    "              X$$$&$$$$$$$$&&&&&:$::&$$$$$$X        ",
+    "             XxXX$$$$::::&&&$&&$:::$$$&$$$$$x       ",
+    "            $$$XXX$$&$:::+X&$$&$$$$&$$&$$$$$$       ",
+    "           $$$&$X$$$$$$&$X$$XXX&$$$$&:$$$$$$&x      ",
+    "          $$$$$&&$$$$$$$$XX$xXX$&$$$::&$$$$$$$x     ",
+    "        ;$$$$$$&&$XXxX$XX$XX$$$&$$;;,,+$$$$$$$$x    ",
+    "       +$$XX$$$$$&&$;:;;+x$$$$$x::,,,,:$$$$$$$&$    ",
+    "      +$$$X$X$$$$$$$;::,,::;;Xx+:;,,.,,X$$$$$$$&$   ",
+    "      $$$$$$$X$$$$$$$,,,,,,:$&$$$:,,,,,:$$$$$$&$$+  ",
+    "      $&$$$$$$X$$$$$$:,,,,,,:+&$&,,,,,,:$$$$$$&&$$  ",
+    "     ;$$$$&$&&$$$$$$$:,,,,,,,:&$$,,,,.,:+$$;;:;$&$X ",
+    "     ;$$$$$$&&$$$$$$$$,,,,,,,:&$$&,,,,,,:$$::::$&$$ ",
+    "      $$$$&$$&&$$$$$$$:,,,,,,:&&$$&;,.,,,x$;:;;+&&X+",
+    "     ;$$$$$&&&&&$$$$$$:,,,.,,:&$$$$X,,,,,,$$;$$+$+X:",
+    "      $$$$$$$$&&&$$$$$$,,,,,,:$$$$$$:,,,,:$$x+xx&&&$",
+    "      X$$$$$$$$&&&$$$$$:,.,.,:$$$$$$X,,,,,+$$$+$&&&&",
+    "      +$$$XXX$X$&&$$$$$,,,,,,,$$$$$$$;,,,,;$$&&&$&&x",
+    "       $$$$$XXX$$&&&$$$;,,.,.,X$$$$$$:,,,,:$$&&$$   ",
+    "       X$$$$X:;,;:$&$$$$,,,,,,;$$$$&$$,,,,;&$&&&;   ",
+    "       $&$$::::&$&&&&$$$;,,,.,:$&$&$&&:::::X&&&&:   ",
+    "      x&&$$;X$$$&&&&&&&$:,,,,,:$&$&&$&X,,:;x$&&&&:  ",
+    "     +&&&&&&$$$&&&&&&&&$;,,,,,:$&&$&&&::,:+$&&&&&   ",
+    "     $&&&&&&&$$&&&&&&&&$;:,,,,,:;$$&$:,:+&$$$Xx;    ",
+    "    ;&&&&&&&&&$&&&&&&&$$$;:;;;:,,,:;::X&$XXx;       ",
+    "    $&&&&&&&&$&&&&&&&&&$&&$&&&&&$$++&$$XX+:         ",
+    "   ;&&&&&&&$X ;$$&&&&$&$$&&&&&$&&&$$$Xx;            ",
+    "   &&&&&&&$X    ;$&&&&&&&&&&&&$$$XX+;               ",
+    "  $&&&&&&&$       +&&&&&&&&&$Xx;                    ",
+    " $&&&&&&&X         $$&&&&$X;                        ",
+    "+&&&&&&&$:         ;$$$$&X;                         ",
+    "$&&&&&&X             x$x+                           ",
+    "x&&$X+                                              ",
 ]
 
 # Horizontal offset (px) and vertical layout of the ASCII art inside the
-# [15, 390) left band. At 54 columns and 8px font (~260-280px rendered width),
-# centering inside the 375px band places ART_X at 68.
-ART_X = 68
+# [15, 390) left band. At 52 columns and 8px font (~250-270px rendered width),
+# centering inside the 375px band places ART_X at 72.
+ART_X = 72
 ART_Y = 22
 ART_FONT_SIZE = 8
 
 # Card geometry. Height must equal the y of the last content row + 20.
 CARD_WIDTH = 985
-CARD_HEIGHT = 410
+CARD_HEIGHT = 390
 ART_ROW_HEIGHT = 8
 INFO_X = 390
 SEPARATOR_TARGET_WIDTH = 60  # same target width today.py's dot leaders use

@@ -72,7 +72,6 @@ SIMPLE_IDS = {
     "languages_programming_dots", "languages_programming_value",
     "languages_computer_dots", "languages_computer_value",
     "languages_real_dots", "languages_real_value",
-    "hobbies_software_dots", "hobbies_software_value",
     "hobbies_systems_dots", "hobbies_systems_value",
     "hobbies_others_dots", "hobbies_others_value",
 }
