@@ -104,43 +104,71 @@ STATS_PLACEHOLDER_VALUES = {
     "loc_del": "0",
 }
 
-# ASCII art: 19 rows x 32 columns, in the same "$&Xx+;:. " density ramp the
-# original template used (darkest to lightest: '&' '$' 'X' 'x' '+' ';' ':'
-# '.' ' '). Generated from the foreground-segmented Agent Catnip photo
-# (background removed, cropped to the cat's bounding box before downsampling)
-# with golden-eye detail preserved. Rows are left-padded with ART_X below.
+# ASCII art: 46 rows x 54 columns, in the "$&Xx+;:,." density ramp (darkest
+# to lightest: '&' '$' 'X' 'x' '+' ';' ':' ',' '.' ' '). Generated from the
+# foreground-segmented Agent Catnip photo (background removed, cropped to the
+# cat's bounding box) with smooth silhouette feathering, golden-eye detail
+# preservation, and mild Floyd-Steinberg dithering for rounded curves.
 ASCII_ART = [
-    "           xxxxXXXX$x           ",
-    "          $$$$$$$$$$$X          ",
-    "         x$$$$$$$$$$$$$$$X      ",
-    "      X$$XX$XXXX$$$$$$$$$$x     ",
-    "      xXX$$$$$$$$$$$$$$$$       ",
-    "        x$$$$;$;&&&;;;&$$$$     ",
-    "       $$$$$$;;$$$$&$$&$$$$&    ",
-    "     X$$$&&$xX$$$$$&x:::$$$$$   ",
-    "    $$$$$$$$+:::;+$+;:::$$$$&&  ",
-    "   x$$$&$$$$$:::::+$;:::+$$x+&$ ",
-    "   X$$$&&$$$$;::::$$&::::++++$$x",
-    "    $$$$&&&$$$::::X$$$;:::$xx&&&",
-    "    $$$$$$&&$$+::::$$$$:::X$&&$X",
-    "    $$$++:;&&$x:::;&$&&;::+&&$  ",
-    "   X&&&$$&&&&&&::::+&&&;;;x&&$  ",
-    "   &&&&&&&&&&&$+;;;+:;;+$Xx     ",
-    "  &&&&&x x$&&&&&&&&$$$X         ",
-    " &&&&$      &&&$X               ",
-    "$&&$X        xx                 ",
+    "                          ;+xXxxx+                    ",
+    "                  +XXXXxxxXxXxxXX$X                   ",
+    "                 x$X$XXXXXXXXX$$X$$x                  ",
+    "                 X$$X$$XXXX$$$$$XXX$;                 ",
+    "                ;X$X$XXXXX$$$$$$$$XXX                 ",
+    "                +XX$XXXX$X$$$$$$$$$$XX$$x;            ",
+    "               :xX$X$$X$X$X$$$$$$$$$XXx$$$$X          ",
+    "            ;X$$+xXXXXXXXXXXXXX$XXXX$$XX$$$XX         ",
+    "           $$$$XxXXXXXXXXXXXXXX$$$$$$$XXXXXXX         ",
+    "          X$XXXXxX$XXXXXXXXXX$$$X$X$XXXXXXXX          ",
+    "          +XXXXXXX$$$X$XX$X$$X$X$X$X$$X$XX:           ",
+    "            +XXX$X$XX$X$X$$XX$X$XXXX$$$$&$;           ",
+    "              x$$$$X$XXXXX$X$$$$$$&::$&$$$$$+         ",
+    "              +X$$$$$$:$&&&&&&&&&::::&$$$$$$$$        ",
+    "             XXXXX$$$$::::X&&$&&$$$$$$$$&$$$$$x       ",
+    "            $$&XXXX$$&$$$$+X$$$$&$$$$&$&$$$$$$$       ",
+    "           $$$$&$$$$$$$$&$X$&XxX&$$&$$:X$$$$$$&+      ",
+    "          $$$$$&&$$$$$$$$$XX$xXX$&$$$+::$$$$$&$$X     ",
+    "         $$X$$$$&&$$x+XXXX$XX$$$$$$;::,:$$$$$$$$$+    ",
+    "       +$$X$X$$$$$&&X;:;;;+X$$$$+::,,,,,x$$$$$$$$$    ",
+    "       $$$X$X$$$$$$$$;,:,,,:::xx$X,,,.,,:$$$$$$$&&$   ",
+    "      x$$$$$$X$$$$$$$+,,,,,,:X&$$$:,,,,,,X$$$$$$&$$;  ",
+    "      $&$$$$$$X$$$$$$$;,,,,,,:;&$$;,,,,,,+$$$$$$&$&$  ",
+    "      $$$$&$&&$$$$$$$$:,,,,,,,,&$$:,,,.,,:$$$:x:x&$$x ",
+    "      $$$$$$&&&$$$$$$$X,,,,,,,;&&$&:,,,,,,+$$:,:;$&$$ ",
+    "      $$$$$$$&&&$$$$$$$;,,,,,,,&&$$&,,,.,,:$$::;;x&&$+",
+    "      $$$$$&&&&&$$$$$$$,,,,,.,:&$$$$$:,,,,,X$++$xxX;+ ",
+    "      $$$$$$$$&&&$$$$$$+,.,,,,,$$$$$$:,,,,,:$$+$;$&&&X",
+    "      +$$$$$$$$&&&$$$$$$,,,.,,;$$$$$$$:,,,,;$$$++&$&&&",
+    "      :&$$XXX$$$&&&$$$$$:,,,.,,$$$$$$$,,,,,,$$$&&$&&&$",
+    "       $$$$$XXXX$&&&$$$$:,.,,,,X$$$$$$$,,,,,x$$&&&$++ ",
+    "       x$$$$$XX,::x$&$$$x,,,.,,:$$$$$$$;,,,,;$$&&$+   ",
+    "       ;&$$$:::;:;X&&&$$$,,,,.,:$$$$&&&;:,::;&&&&$    ",
+    "       $&$$::;$$$&&&&&&$$;,,,,,;$&&&$&$&::,:;&&&&&$   ",
+    "      $&&&$$+$$$&&&&&&&&$:,,,,,,$&$&$&&&:,::;$&&&&&   ",
+    "     +&&&&&&&$$&&&&&&&&&&;,,,,,,;$&$&$&:,::X$$&$&X+   ",
+    "     $&&&&&&&&$$$&&&&&$$$;:,:,:,,::+$&:::$&$$XX+:     ",
+    "    +&&&&&&&&&&&&&&&&&&&$$x;;:::::;;;:;&&$Xxx:        ",
+    "    &&&&&&&&&$X&&&&&&&$&$&&&&&&&&&&&&&$$Xx;           ",
+    "   ;&&&&&&&$$: ;X&&&&&&&&$&&&&&&&&$$$XX+;             ",
+    "   &&&&&&&&X     ;X&&&&&&&&&&&&$$$Xx;:                ",
+    "  &&&&&&&&$:       x&&&&&&&&$$X+:                     ",
+    " $&&&&&&&$;         $$&&&&$X:                         ",
+    "+&&&&&&&$+          +$$$$&X:                          ",
+    "$&&&&&&X;             xXx;                            ",
+    "x&&$$x:                                               ",
 ]
 
-# Horizontal offset (px) of the ASCII art from the card's left edge.
-# The art occupies x=[15, 390) (375px wide). At 32 columns (~305px rendered
-# width at 16px monospace), centering inside [15, 390) gives ~35px margin on
-# each side -> ART_X = 15 + 35 = 50.
-ART_X = 50
+# Horizontal offset (px) and vertical layout of the ASCII art inside the
+# [15, 390) left band. At 54 columns and 8px font (~260-280px rendered width),
+# centering inside the 375px band places ART_X at 68.
+ART_X = 68
+ART_Y = 22
+ART_FONT_SIZE = 8
 
 # Card geometry. Height must equal the y of the last content row + 20.
 CARD_WIDTH = 985
 CARD_HEIGHT = 410
-ART_ROW_HEIGHT = 20
+ART_ROW_HEIGHT = 8
 INFO_X = 390
 SEPARATOR_TARGET_WIDTH = 60  # same target width today.py's dot leaders use
 
@@ -267,9 +295,12 @@ def make_svg(theme_name):
     parts.append("</style>")
     parts.append(f'<rect width="{CARD_WIDTH}px" height="{CARD_HEIGHT}px" fill="{t["bg"]}" rx="15"/>')
 
-    parts.append(f'<text x="{ART_X}" y="30" fill="{t["text"]}" class="ascii">')
+    parts.append(
+        f'<text x="{ART_X}" y="{ART_Y}" fill="{t["text"]}" '
+        f'font-size="{ART_FONT_SIZE}px" class="ascii">'
+    )
     for i, row in enumerate(ASCII_ART):
-        y = 30 + i * ART_ROW_HEIGHT
+        y = ART_Y + i * ART_ROW_HEIGHT
         parts.append(f'<tspan x="{ART_X}" y="{y}">{esc(row)}</tspan>')
     parts.append("</text>")
 
@@ -279,7 +310,7 @@ def make_svg(theme_name):
     parts.append("</text>")
     parts.append("</svg>")
 
-    art_bottom = 30 + (len(ASCII_ART) - 1) * ART_ROW_HEIGHT
+    art_bottom = ART_Y + (len(ASCII_ART) - 1) * ART_ROW_HEIGHT
     if abs(art_bottom - last_y) > ART_ROW_HEIGHT:
         print(
             f"warning: ASCII art bottom (y={art_bottom}) and info block "
