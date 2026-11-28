@@ -36,6 +36,14 @@ def public_repository_stats(username):
     page = 1
 
     while True:
+        headers = {
+            "Accept": "application/vnd.github+json",
+            "X-GitHub-Api-Version": "2022-11-28",
+            "User-Agent": "Vikbg-profile-readme",
+        }
+        if today.HEADERS.get("authorization"):
+            headers["Authorization"] = today.HEADERS["authorization"]
+
         response = requests.get(
             PUBLIC_REPOSITORIES_URL.format(username=username),
             params={
@@ -45,11 +53,7 @@ def public_repository_stats(username):
                 "per_page": PUBLIC_PAGE_SIZE,
                 "page": page,
             },
-            headers={
-                "Accept": "application/vnd.github+json",
-                "X-GitHub-Api-Version": "2022-11-28",
-                "User-Agent": "Vikbg-profile-readme",
-            },
+            headers=headers,
             timeout=30,
         )
 

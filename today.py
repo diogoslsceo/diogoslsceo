@@ -71,7 +71,7 @@ OWNER_ID = None
 
 # Read one required environment variable and fail early with a precise message if it is missing.
 def require_env(name):
-    value = os.getenv(name)
+    value = (os.getenv(name) or "").strip()
     if value:
         return value
     raise RuntimeError(f"Missing required environment variable: {name}")

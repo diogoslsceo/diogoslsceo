@@ -251,6 +251,26 @@ class StatsIntegrityTests(unittest.TestCase):
         )
         self.assertIn("git diff --cached --quiet", workflow)
 
+    def test_public_repository_stats_sends_authorization_header_when_configured(self):
+        original_headers = dict(today.HEADERS)
+        today.HEADERS = {"authorization": "token test-token"}
+        self.addCleanup(setattr, today, "HEADERS", original_headers)
+        generate_readme._PUBLIC_STATS_CACHE = None
+        self.addCleanup(setattr, generate_readme, "_PUBLIC_STATS_CACHE", None)
+
+        fake_response = mock.Mock(status_code=200)
+        fake_response.json.return_value = [{"stargazers_count": 2}]
+        with mock.patch.object(
+            generate_readme.requests, "get", return_value=fake_response
+        ) as mock_get:
+            stats = generate_readme.public_repository_stats("Vikbg")
+
+        self.assertEqual(stats, {"repos": 1, "stars": 2})
+        self.assertEqual(
+            mock_get.call_args.kwargs["headers"].get("Authorization"),
+            "token test-token",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
